@@ -29,6 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/8af9787bd5.js" crossorigin="anonymous"></script>
     <style>
       @font-face {
         font-family: "Domine";
@@ -48,6 +49,7 @@
         --gy-line: rgb(217, 217, 217);
         --gy-line-soft: rgb(230, 230, 230);
         --gy-line-strong: rgb(185, 185, 185);
+        --gy-teal-700: rgb(0, 153, 138);
         --gy-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
         --gy-font-serif: "Domine", "Source Serif Pro", Georgia, "Times New Roman", serif;
         --site-header-h: 60px;
@@ -66,7 +68,9 @@
         --line-soft: var(--gy-line-soft);
         /* Secondary ink as a control edge: >=6.3:1 on the page's neutral surfaces. */
         --control-edge: var(--gy-ink-muted);
-        --focus-ring: var(--gy-ink-muted);
+        /* Teal is for graphics only (focus ring, progress bar): 3.6:1 on the page. */
+        --focus-ring: var(--gy-teal-700);
+        --accent-graphic: var(--gy-teal-700);
         --space-1: 4px;
         --space-2: 8px;
         --space-3: 12px;
@@ -79,8 +83,12 @@
         --text-meta: .75rem;
         --text-body: .875rem;
         --text-reading: 1rem;
-        --text-h1: 2.5rem;
-        --text-h2: 2rem;
+        /* Headings use the Font/heading face (Domine) at the sizes every other
+           static page uses, so h1, h2 and h3 rank clearly against Inter body. */
+        --text-lede: clamp(17px, 1.5vw, 19px);
+        --text-h1: clamp(38px, 5.6vw, 58px);
+        --text-h2: clamp(26px, 3.4vw, 32px);
+        --text-h3: 1.25rem;
         --section-space: clamp(48px, 6vw, 80px);
         --column-gap: clamp(32px, 5vw, 64px);
         --control-height: 36px;
@@ -88,14 +96,15 @@
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; scroll-padding-top: calc(var(--site-header-h) + var(--space-6)); }
       body { margin: 0; color: var(--text-primary); background: var(--bg-page); font-family: var(--gy-font-sans); font-size: var(--text-reading); line-height: 1.5; -webkit-font-smoothing: antialiased; }
-      img { display: block; max-width: 100%; }
+      img { display: block; max-width: 100%; height: auto; }
       a { color: inherit; text-underline-offset: 3px; }
       :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
       a, button, video { scroll-margin-block: calc(var(--site-header-h) + var(--space-6)); }
       .skip-link { position: fixed; top: -100%; left: var(--space-4); z-index: 100; background: var(--action-primary); color: var(--action-on-primary); padding: var(--space-3) var(--space-4); border-radius: var(--radius-small); }
       .skip-link:focus { top: var(--space-2); }
       .progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; }
-      .progress i { display: block; height: 100%; width: 0; background: var(--gy-ink); }
+      .progress i { display: block; height: 100%; width: 0; background: var(--accent-graphic); }
+      p { text-wrap: pretty; }
       .site-header {
         position: fixed;
         top: 0;
@@ -162,9 +171,9 @@
       .hero { padding: calc(var(--site-header-h) + var(--section-space)) 0 var(--section-space); border-bottom: 1px solid var(--line-soft); }
       .hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--column-gap); align-items: center; }
       .eyebrow { margin: 0 0 var(--space-3); color: var(--text-secondary); font-weight: 500; font-size: var(--text-meta); line-height: 1.5; }
-      h1,h2,h3 { font-family: var(--gy-font-sans); font-weight: 500; line-height: 1.2; letter-spacing: 0; overflow-wrap: anywhere; }
-      h1 { max-width: 20ch; margin: 0 0 var(--space-6); font-size: var(--text-h1); }
-      .hero-dek { max-width: 60ch; margin: 0 0 var(--space-6); color: var(--text-secondary); font-size: var(--text-reading); }
+      h1,h2,h3 { font-family: var(--gy-font-serif); font-weight: 400; line-height: 1.15; letter-spacing: 0; overflow-wrap: break-word; text-wrap: balance; }
+      h1 { max-width: 18ch; margin: 0 0 var(--space-6); font-size: var(--text-h1); line-height: 1.06; }
+      .hero-dek { max-width: 60ch; margin: 0 0 var(--space-6); color: var(--text-primary); font-size: var(--text-lede); line-height: 1.55; }
       .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
       .btn, .print-letter, .bottom-cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-2) var(--space-3); border: 1px solid var(--control-edge); border-radius: var(--radius-small); background: var(--bg-page); color: var(--text-primary); font-size: var(--text-body); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
       .btn:hover, .print-letter:hover, .bottom-cta:hover { background: var(--bg-panel); }
@@ -174,6 +183,7 @@
       .founder-letter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--column-gap); align-items: start; }
       .founder-portrait { width: 64px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-full); }
       .founder-media { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+      .founder-media .eyebrow { margin: 0; }
       .founder-caption strong { display: block; font-size: var(--text-reading); font-weight: 600; line-height: 1.2; }
       .founder-caption span { display: block; margin-top: var(--space-1); color: var(--text-secondary); font-size: var(--text-meta); }
       .founder-letter h2 { margin: 0 0 var(--space-6); font-size: var(--text-h2); }
@@ -183,12 +193,14 @@
       .badge-card { width: min(100%, 320px); justify-self: end; background: var(--gy-white); border: 1px solid var(--line-soft); border-radius: var(--radius-big); padding: var(--space-6); text-decoration: none; }
       .badge-card:hover { border-color: var(--control-edge); }
       .badge-card img { width: 100%; height: auto; }
-      .badge-note { display: block; margin: var(--space-5) 0 0; color: var(--text-secondary); font-size: var(--text-body); text-align: center; }
+      .badge-note { display: block; margin: var(--space-5) 0 0; color: var(--text-secondary); font-size: var(--text-body); text-align: center; text-wrap: balance; }
       .section { padding: var(--section-space) 0; border-bottom: 1px solid var(--line-soft); }
-      .section.alt { background: var(--bg-surface); }
       .section-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: var(--column-gap); align-items: start; }
-      .section-num { display: inline-block; margin-right: var(--space-2); color: var(--text-secondary); font-size: var(--text-meta); font-weight: 500; font-variant-numeric: tabular-nums; }
-      .section-num + .eyebrow { display: inline; }
+      /* Section label: a Domine numeral at h2 size, on the heading's first line, over an ink name.
+         Teal is allowed because the numeral is 24px or larger (graphic use, 3.6:1). */
+      .section-label { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; }
+      .section-num { font-family: var(--gy-font-serif); font-size: var(--text-h2); line-height: 1.15; color: var(--accent-graphic); font-variant-numeric: tabular-nums; }
+      .section-name { padding-top: var(--space-3); border-top: 1px solid var(--line-soft); font-size: var(--text-body); font-weight: 600; line-height: 1.2; color: var(--text-primary); }
       .section-side-image { margin: var(--space-6) 0 0; border-radius: var(--radius-big); overflow: hidden; background: var(--bg-panel); }
       .section-side-image img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: center; }
       .impact-carousel { margin: var(--space-6) 0 0; border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); }
@@ -207,38 +219,42 @@
       .carousel-dot.active::after { background: var(--text-primary); border-color: var(--text-primary); }
       .section h2 { margin: 0 0 var(--space-6); font-size: var(--text-h2); }
       .prose p { max-width: 80ch; margin: 0 0 var(--space-5); font-size: var(--text-reading); }
-      .lede { color: var(--text-secondary); }
+      .prose p.lede { color: var(--text-primary); font-size: var(--text-lede); line-height: 1.55; }
       .recognition { margin-top: var(--space-6); }
       .recognition > div { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--line-soft); }
       .recognition .label { color: var(--text-secondary); font-size: var(--text-body); }
       .recognition strong { font-size: var(--text-body); font-weight: 500; }
+      .ext-link { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; }
+      .ext-link:hover { text-decoration: underline; }
+      .ext-link i, .btn i { font-size: .75rem; color: var(--text-secondary); }
+      .btn.primary i { color: inherit; }
       .principles { margin-top: var(--space-6); }
-      .principle { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--line-soft); }
-      .principle b { color: var(--text-secondary); font-size: var(--text-meta); font-weight: 500; font-variant-numeric: tabular-nums; }
-      .principle h3 { margin: 0; font-size: var(--text-reading); font-weight: 600; }
+      .principle { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--line-soft); }
+      .principle-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-small); background: var(--bg-panel); color: var(--accent-graphic); font-size: 20px; }
+      .principle h3 { margin: 0; font-size: var(--text-h3); }
       .impact-grid { margin-top: var(--space-6); }
       .impact { display: grid; gap: var(--space-2); padding: var(--space-6) 0; border-top: 1px solid var(--line-soft); }
       .impact:last-child { padding-bottom: 0; }
       .impact .sdgs { color: var(--text-secondary); font-size: var(--text-meta); font-weight: 500; }
-      .impact h3 { margin: 0; font-size: var(--text-reading); font-weight: 600; }
+      .impact h3 { margin: 0; font-size: var(--text-h3); }
       .impact p { margin: 0; color: var(--text-secondary); font-size: var(--text-body); }
       .impact a { justify-self: start; min-height: var(--space-6); margin-top: var(--space-1); font-size: var(--text-body); font-weight: 600; }
       .commitment { padding: var(--section-space) 0; }
       .commitment h2 { max-width: 32ch; margin: 0 0 var(--space-6); font-size: var(--text-h2); }
       .commitment p { max-width: 80ch; margin: 0 0 var(--space-6); color: var(--text-secondary); font-size: var(--text-reading); }
-      .commitment .eyebrow { font-size: var(--text-meta); margin-bottom: var(--space-3); }
       .commitment-links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin-bottom: 32px; font-size: var(--text-body); }
-      .commitment-links a { min-height: var(--space-6); }
+      .commitment-links a { min-height: var(--space-6); font-weight: 600; }
       .bottom-ctas { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-3); }
       .bottom-cta { min-height: 28px; padding: var(--space-1) var(--space-2); font-size: var(--text-meta); }
       .bottom-cta strong { font-weight: 600; }
-      .site-footer { padding: var(--space-6) 0; background: var(--bg-panel); border-top: 1px solid var(--line-soft); }
-      .foot { display: flex; align-items: center; gap: var(--space-6); }
-      .foot img { width: 116px; }
+      .site-footer { padding: var(--space-6) 0; background: var(--bg-surface); border-top: 1px solid var(--line-soft); }
+      .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
+      .foot .logo-link { display: flex; }
+      .foot img { height: 20px; width: auto; }
       .foot small { color: var(--text-secondary); font-size: var(--text-meta); }
       @media (max-width: 991.98px) {
         .hero-grid, .section-grid, .founder-letter { grid-template-columns: 1fr; gap: 32px; }
-        .badge-card { justify-self: start; }
+        .badge-card { justify-self: center; }
         .section-side-image, .impact-carousel { max-width: 400px; }
         .section-grid > div, .founder-letter > div { min-width: 0; }
       }
@@ -269,12 +285,11 @@
       <section class="hero">
         <div class="wrap hero-grid">
           <div>
-            <p class="eyebrow">Digital Public Goods Alliance · Open Software</p>
             <h1>Gooey.AI is a Digital Public Good!</h1>
             <p class="hero-dek">Gooey.AI has been recognised by the Digital Public Goods Alliance as a Digital Public Good under the Open Software category.</p>
             <div class="actions">
-              <a class="btn primary" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">DPG Registry ↗</a>
-              <a class="btn" href="https://github.com/GooeyAI" target="_blank" rel="noopener">Open-source Code ↗</a>
+              <a class="btn primary" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">DPG Registry <i class="fa-regular fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a class="btn" href="https://github.com/GooeyAI" target="_blank" rel="noopener">Open-source Code <i class="fa-regular fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             </div>
           </div>
           <a class="badge-card" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener" aria-label="Recognised by the Digital Public Goods Alliance — view Gooey.AI in the DPG Registry">
@@ -287,11 +302,11 @@
       <section class="founder-section">
         <article class="wrap founder-letter" aria-labelledby="founder-letter-title">
           <div class="founder-media">
-            <img class="founder-portrait" src="images/sean-blagsvedt.jpg" alt="Sean Blagsvedt, Founder and CEO of Gooey.AI" />
+            <p class="eyebrow">A letter from our founder</p>
+            <img class="founder-portrait" src="images/sean-blagsvedt.jpg" alt="Sean Blagsvedt, Founder and CEO of Gooey.AI" width="64" height="64" />
             <div class="founder-caption"><strong>Sean Blagsvedt</strong><span>Founder &amp; CEO, Gooey.AI</span></div>
           </div>
           <div>
-            <p class="eyebrow">A letter from our founder</p>
             <h2 id="founder-letter-title">Building AI as a Digital Public Good</h2>
             <blockquote>
               <p>Our mission at Gooey.AI is to facilitate AI solutions that improve the Sustainable Development Goals for the impact sector. Our own theory of change is that if we can abstract solutions into open, human-readable AI workflow recipes that run on top of the world’s best open and private models, then AI expertise can be democratized and the solutions that actually improve lives can spread.</p>
@@ -300,7 +315,7 @@
               <p>We view more recent open-source software movements as the progeny of these incredible efforts to advance, vet and spread hard-earned human wisdom.</p>
               <p>As Digital Public Good, Gooey.AI commits and licenses its AI orchestration software to be freely modified, copied, deployed and sold without restriction. As importantly, every code dependency we now have is also licensed on similar open source terms. That means that by default when you install Gooey on your local server, every model, code dependency and service is open source with no license fee and can be run entirely on your computers.</p>
             </blockquote>
-            <div class="founder-signoff"><a class="print-letter" href="founder-letter/" target="_blank" rel="noopener">Print Letter</a></div>
+            <div class="founder-signoff"><a class="print-letter" href="founder-letter/" target="_blank" rel="noopener">Print letter</a></div>
           </div>
         </article>
       </section>
@@ -309,10 +324,9 @@
         <div class="wrap">
           <div class="section-grid">
             <div>
-              <span class="section-num">01</span>
-              <p class="eyebrow">The meaning</p>
+              <p class="section-label"><span class="section-num">01</span><span class="section-name">The meaning</span></p>
               <figure class="section-side-image">
-                <img src="images/open-digital-ecosystem.png" alt="People collaboratively building an open digital ecosystem from shared blocks of knowledge, media and community infrastructure" loading="lazy" />
+                <img src="images/open-digital-ecosystem.webp" alt="People collaboratively building an open digital ecosystem from shared blocks of knowledge, media and community infrastructure" width="1088" height="608" loading="lazy" decoding="async" />
               </figure>
             </div>
             <div class="prose">
@@ -323,7 +337,7 @@
               <div class="recognition" aria-label="Our DPG recognition">
                 <div><span class="label">Registry</span><strong>Digital Public Goods Alliance</strong></div>
                 <div><span class="label">Category</span><strong>Open Software</strong></div>
-                <div><span class="label">Standard</span><strong><a href="https://www.digitalpublicgoods.net/standard/" target="_blank" rel="noopener">Digital Public Goods Standard</a></strong></div>
+                <div><span class="label">Standard</span><strong><a class="ext-link" href="https://www.digitalpublicgoods.net/standard" target="_blank" rel="noopener">Digital Public Goods Standard <i class="fa-regular fa-arrow-up-right-from-square" aria-hidden="true"></i></a></strong></div>
               </div>
             </div>
           </div>
@@ -333,12 +347,11 @@
       <section class="section" id="importance">
         <div class="wrap section-grid">
           <div>
-            <span class="section-num">02</span>
-            <p class="eyebrow">Why it matters</p>
+            <p class="section-label"><span class="section-num">02</span><span class="section-name">Why it matters</span></p>
             <div class="impact-carousel" aria-label="Gooey.AI impact examples">
               <div class="carousel-viewport">
                 <figure class="carousel-slide active" data-caption="Afiya AI">
-                  <img src="images/afiya-ai.png" alt="Afiya AI providing multilingual healthcare assistance through phone, WhatsApp and web" loading="lazy" />
+                  <img src="images/afiya-ai.webp" alt="Afiya AI providing multilingual healthcare assistance through phone, WhatsApp and web" width="1024" height="640" loading="lazy" decoding="async" />
                 </figure>
                 <figure class="carousel-slide" data-caption="A video output created during the Beyond Bias project">
                   <video src="images/beyond-bias.mp4" controls muted loop playsinline preload="metadata" aria-label="A video output created during the Beyond Bias project"></video>
@@ -371,22 +384,21 @@
         </div>
       </section>
 
-      <section class="section alt" id="open-ai">
+      <section class="section" id="open-ai">
         <div class="wrap section-grid">
           <div>
-            <span class="section-num">03</span>
-            <p class="eyebrow">What we believe</p>
+            <p class="section-label"><span class="section-num">03</span><span class="section-name">What we believe</span></p>
             <figure class="section-side-image">
-              <img src="images/open-ai-collaboration.png" alt="Farmers and a researcher collaborating with open digital tools for locally relevant agricultural knowledge" loading="lazy" />
+              <img src="images/open-ai-collaboration.webp" alt="Farmers and a researcher collaborating with open digital tools for locally relevant agricultural knowledge" width="1088" height="608" loading="lazy" decoding="async" />
             </figure>
           </div>
           <div class="prose">
             <h2>AI should be open, accessible and built for everyone.</h2>
             <p class="lede">We are building the infrastructure that enables organisations, communities and innovators to create AI applications that speak their languages, understand their contexts and address their needs.</p>
             <div class="principles">
-              <article class="principle"><b>01</b><h3>Open by design</h3></article>
-              <article class="principle"><b>02</b><h3>Locally relevant</h3></article>
-              <article class="principle"><b>03</b><h3>Shared for impact</h3></article>
+              <article class="principle"><span class="principle-icon" aria-hidden="true"><i class="fa-regular fa-lock-open"></i></span><h3>Open by design</h3></article>
+              <article class="principle"><span class="principle-icon" aria-hidden="true"><i class="fa-regular fa-location-dot"></i></span><h3>Locally relevant</h3></article>
+              <article class="principle"><span class="principle-icon" aria-hidden="true"><i class="fa-regular fa-hand-holding-heart"></i></span><h3>Shared for impact</h3></article>
             </div>
           </div>
         </div>
@@ -394,12 +406,11 @@
 
       <section class="commitment">
         <div class="wrap">
-          <p class="eyebrow">Our commitment</p>
           <h2>Technology should be shaped by the communities it serves.</h2>
           <p>Being recognised as a digital public good reinforces our commitment to building technology that can be shared, adapted and extended across communities and contexts.</p>
             <div class="commitment-links">
-              <a href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">DPG Registry ↗</a>
-              <a href="https://github.com/GooeyAI" target="_blank" rel="noopener">Open-source Code ↗</a>
+              <a class="ext-link" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">DPG Registry <i class="fa-regular fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a class="ext-link" href="https://github.com/GooeyAI" target="_blank" rel="noopener">Open-source Code <i class="fa-regular fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
           <div class="bottom-ctas" aria-label="Get involved with Gooey.AI">
             <a class="bottom-cta primary" href="https://gooey.ai/contact#book-demo"><strong>Schedule us</strong></a>
@@ -411,7 +422,7 @@
     </main>
     <footer class="site-footer">
       <div class="wrap foot">
-        <img src="assets/gooey-wordmark.png" alt="Gooey.AI" />
+        <a class="logo-link" href="https://gooey.ai/" aria-label="Gooey.AI home"><img src="assets/gooey-wordmark.png" alt="" width="550" height="102" /></a>
         <small>© 2026 Gooey.AI · Recognised as a Digital Public Good in the Open Software category.</small>
       </div>
     </footer>
